@@ -34,6 +34,10 @@ LARGEUR_PANNEAU = 250
 # ==================== Niveau 1 : Obstacles aléatoires ====================
 PROBA_OBSTACLE_ALEATOIRE = 0.15
 
-# ==================== Niveau 2 : Obstacles dynamiques ====================
-INTERVALLE_OBSTACLES_MS = 1000
-PROBA_OBSTACLE = 0.05
+# ==================== Niveau 2 : Obstacles mobiles ====================
+DELAI_ANIMATION_MS = 100          # vitesse d'un pas (robot + horloge)
+INTERVALLE_OBSTACLES_MS = 100     # temps entre deux déplacements d'obstacles
+PROBA_DEPLACEMENT = 0.3           # part des obstacles qui bougent à chaque fois
+
+#niveau 3
+LIMITE_TEMPS = 1.0

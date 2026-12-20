@@ -4,6 +4,7 @@ import unittest
 from grid import Grille
 from search import bfs
 
+from search import bfs_limite_temps
 
 class TestBFS(unittest.TestCase):
 
@@ -13,6 +14,7 @@ class TestBFS(unittest.TestCase):
 
     def test_chemin_existe(self):
 
+        
         grille = Grille(5, 5)
 
         depart = (0, 0)
@@ -197,7 +199,29 @@ class TestBFS(unittest.TestCase):
 
         for case in grille.obstacles:
             self.assertTrue(grille.dans_grille(case))
+    
+    #niveau 3
+    def test_bfs_limite_temps(self):
 
+        grille = Grille(10, 10)
+
+        depart = (0, 0)
+        arrivee = (9, 9)
+
+        chemin, explores, temps, statut = bfs_limite_temps(
+            grille,
+            depart,
+            arrivee,
+            limite_temps=5
+        )
+
+        self.assertEqual(statut, "trouve")
+
+        self.assertIsNotNone(chemin)
+
+        self.assertGreater(explores, 0)
+
+        self.assertLess(temps, 5)
 
 # ==========================================
 # Exécution des tests

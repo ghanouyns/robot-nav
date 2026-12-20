@@ -1,6 +1,6 @@
 
 from collections import deque
-
+import time
 
 # ==================================================
 # Reconstruction du chemin
@@ -89,3 +89,72 @@ def bfs(grille, depart, arrivee):
 
     # Aucun chemin trouvé
     return None, nb_explores
+
+
+# ==================================================
+# BFS avec limite de temps
+# ==================================================
+
+def bfs_limite_temps(grille, depart, arrivee, limite_temps=1.0):
+
+    debut = time.perf_counter()
+
+    # Vérifier le départ et l'arrivée
+    if not grille.est_libre(depart) or not grille.est_libre(arrivee):
+        return None, 0, 0, "introuvable"
+
+    # Initialisation
+    file = deque([depart])
+
+    visites = {depart}
+
+    parent = {depart: None}
+
+    nb_explores = 0
+
+    while file:
+
+        # Vérifier la limite de temps
+        temps_ecoule = time.perf_counter() - debut
+
+        if temps_ecoule >= limite_temps:
+
+            return (
+                None,
+                nb_explores,
+                temps_ecoule,
+                "temps_depasse"
+            )
+
+        courant = file.popleft()
+
+        nb_explores += 1
+
+        # Arrivée trouvée
+        if courant == arrivee:
+
+            chemin = reconstruct(parent, depart, arrivee)
+
+            temps_ecoule = time.perf_counter() - debut
+
+            return (
+                chemin,
+                nb_explores,
+                temps_ecoule,
+                "trouve"
+            )
+
+        # Explorer les voisins
+        for voisin in grille.voisins(courant):
+
+            if voisin not in visites:
+
+                visites.add(voisin)
+
+                parent[voisin] = courant
+
+                file.append(voisin)
+
+    temps_ecoule = time.perf_counter() - debut
+
+    return None, nb_explores, temps_ecoule, "introuvable"
