@@ -1,5 +1,6 @@
 
 from collections import deque
+import heapq
 import time
 
 # ==================================================
@@ -154,6 +155,132 @@ def bfs_limite_temps(grille, depart, arrivee, limite_temps=1.0):
                 parent[voisin] = courant
 
                 file.append(voisin)
+
+    temps_ecoule = time.perf_counter() - debut
+
+    return None, nb_explores, temps_ecoule, "introuvable"
+
+
+
+# ==================================================
+# A* : A-Star Search
+# ==================================================
+
+def heuristique(a, b):
+    """
+    Distance de Manhattan entre deux cases.
+    """
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+
+def astar(grille, depart, arrivee):
+    """
+    Recherche le chemin avec l'algorithme A*.
+
+    Retour :
+        (chemin, nb_explores) si un chemin existe.
+        (None, nb_explores) sinon.
+    """
+
+    if not grille.est_libre(depart) or not grille.est_libre(arrivee):
+        return None, 0
+
+    file = []
+    heapq.heappush(file, (heuristique(depart, arrivee), 0, depart))
+
+    parent = {depart: None}
+    cout = {depart: 0}
+
+    nb_explores = 0
+
+    while file:
+
+        _, _, courant = heapq.heappop(file)
+
+        nb_explores += 1
+
+        if courant == arrivee:
+            chemin = reconstruct(parent, depart, arrivee)
+            return chemin, nb_explores
+
+        for voisin in grille.voisins(courant):
+
+            nouveau_cout = cout[courant] + 1
+
+            if voisin not in cout or nouveau_cout < cout[voisin]:
+
+                cout[voisin] = nouveau_cout
+                parent[voisin] = courant
+
+                priorite = nouveau_cout + heuristique(voisin, arrivee)
+
+                heapq.heappush(
+                    file,
+                    (priorite, heuristique(voisin, arrivee), voisin)
+                )
+
+    return None, nb_explores
+# ==================================================
+# A* avec limite de temps
+# ==================================================
+
+def astar_limite_temps(grille, depart, arrivee, limite_temps=1.0):
+
+    debut = time.perf_counter()
+
+    # Vérifier le départ et l'arrivée
+    if not grille.est_libre(depart) or not grille.est_libre(arrivee):
+        return None, 0, 0, "introuvable"
+
+    # Initialisation
+    file = []
+
+    heapq.heappush(
+        file,
+        (heuristique(depart, arrivee), 0, depart)
+    )
+
+    parent = {depart: None}
+    cout = {depart: 0}
+
+    nb_explores = 0
+
+    while file:
+
+        # Vérifier la limite de temps
+        temps_ecoule = time.perf_counter() - debut
+
+        if temps_ecoule >= limite_temps:
+            return None, nb_explores, temps_ecoule, "temps_depasse"
+
+        _, _, courant = heapq.heappop(file)
+
+        nb_explores += 1
+
+        # Arrivée trouvée
+        if courant == arrivee:
+            chemin = reconstruct(parent, depart, arrivee)
+
+            temps_ecoule = time.perf_counter() - debut
+
+            return chemin, nb_explores, temps_ecoule, "trouve"
+
+        # Explorer les voisins
+        for voisin in grille.voisins(courant):
+
+            nouveau_cout = cout[courant] + 1
+
+            if voisin not in cout or nouveau_cout < cout[voisin]:
+
+                cout[voisin] = nouveau_cout
+                parent[voisin] = courant
+
+                priorite = nouveau_cout + heuristique(voisin, arrivee)
+
+                heapq.heappush(
+                    file,
+                    (priorite, heuristique(voisin, arrivee), voisin)
+                )
 
     temps_ecoule = time.perf_counter() - debut
 

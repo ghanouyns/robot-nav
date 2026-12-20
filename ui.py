@@ -4,8 +4,8 @@ import config
 
 from grid import Grille
 
-from search import bfs, bfs_limite_temps
-from metrics import mesurer_recherche_limitee
+from search import bfs, bfs_limite_temps, astar_limite_temps
+from metrics import mesurer_recherche_limitee, comparer_algorithmes_limites
 
 import random
 
@@ -116,6 +116,14 @@ class Application:
             command=self.lancer_niveau2
         )
         bouton_niveau2.pack(fill=tk.X, pady=5)
+        
+        # Bouton niveau 3
+        bouton_niveau3 = tk.Button(
+            self.panneau,
+            text="Niveau 3 : comparer BFS et A*",
+            command=self.comparer
+        )
+        bouton_niveau3.pack(fill=tk.X, pady=5)
         # ==============================
         # 5. Affichage des mesures
         # ==============================
@@ -286,6 +294,49 @@ class Application:
         self.longueur_chemin = 0
         self.label_resultat.config(text="Clique sur Lancer")
         self.pas()
+    
+    def comparer(self):
+
+    # Arrêter le niveau 2 s'il est actif
+        if self.id_after is not None:
+            self.fenetre.after_cancel(self.id_after)
+            self.id_after = None
+
+        self.niveau2_actif = False
+        self.robot_demarre = False
+        self.robot = None
+
+        # Comparer BFS et A*
+        resultats = comparer_algorithmes_limites(
+            self.grille,
+            self.grille.depart,
+            self.grille.arrivee,
+            config.LIMITE_TEMPS
+        )
+
+        bfs = resultats["BFS"]
+        astar = resultats["A*"]
+
+        # Afficher les résultats
+        message = (
+            f"BFS : {bfs['temps']:.6f} s | "
+            f"{bfs['explores']} cases | "
+            f"{bfs['statut']}\n"
+            f"A* : {astar['temps']:.6f} s | "
+            f"{astar['explores']} cases | "
+            f"{astar['statut']}"
+        )
+
+        self.label_resultat.config(text=message)
+
+        # Afficher le chemin de A* s'il existe
+        self.chemin = astar["chemin"]
+        self.nb_explores = astar["explores"]
+        self.longueur_chemin = astar["longueur"]
+        self.temps = astar["temps"]
+
+        self.mettre_a_jour_mesures()
+        self.dessiner()
     # ==========================================
     # Réinitialiser la grille
     # ==========================================

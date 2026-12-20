@@ -2,10 +2,7 @@
 import unittest
 
 from grid import Grille
-from search import bfs
-
-from search import bfs_limite_temps
-
+from search import bfs, bfs_limite_temps, astar
 class TestBFS(unittest.TestCase):
 
     # ==========================================
@@ -222,6 +219,92 @@ class TestBFS(unittest.TestCase):
         self.assertGreater(explores, 0)
 
         self.assertLess(temps, 5)
+
+
+
+# ==========================================
+# Tests de l'algorithme A*
+# ==========================================
+
+class TestAStar(unittest.TestCase):
+
+    # Test 1 : Vérifier qu'un chemin existe
+    def test_chemin_existe(self):
+
+        grille = Grille(5, 5)
+
+        depart = (0, 0)
+        arrivee = (4, 4)
+
+        chemin, explores = astar(grille, depart, arrivee)
+
+        self.assertIsNotNone(chemin)
+        self.assertEqual(chemin[0], depart)
+        self.assertEqual(chemin[-1], arrivee)
+        self.assertGreater(explores, 0)
+
+    # Test 2 : Vérifier le chemin le plus court
+    def test_chemin_plus_court(self):
+
+        grille = Grille(3, 3)
+
+        depart = (0, 0)
+        arrivee = (2, 2)
+
+        chemin, explores = astar(grille, depart, arrivee)
+
+        self.assertIsNotNone(chemin)
+        self.assertEqual(len(chemin) - 1, 4)
+
+    # Test 3 : Vérifier les obstacles
+    def test_avec_obstacles(self):
+
+        grille = Grille(5, 5)
+
+        grille.ajouter_obstacle((0, 1))
+        grille.ajouter_obstacle((1, 1))
+        grille.ajouter_obstacle((2, 1))
+
+        depart = (0, 0)
+        arrivee = (0, 2)
+
+        chemin, explores = astar(grille, depart, arrivee)
+
+        self.assertIsNotNone(chemin)
+
+        for case in chemin:
+            self.assertNotIn(case, grille.obstacles)
+
+    # Test 4 : Aucun chemin possible
+    def test_aucun_chemin(self):
+
+        grille = Grille(3, 3)
+
+        grille.ajouter_obstacle((0, 1))
+        grille.ajouter_obstacle((1, 1))
+        grille.ajouter_obstacle((2, 1))
+
+        depart = (1, 0)
+        arrivee = (1, 2)
+
+        chemin, explores = astar(grille, depart, arrivee)
+
+        self.assertIsNone(chemin)
+
+    # Test 5 : Départ égal à l'arrivée
+    def test_depart_egal_arrivee(self):
+
+        grille = Grille(5, 5)
+
+        depart = (2, 2)
+        arrivee = (2, 2)
+
+        chemin, explores = astar(grille, depart, arrivee)
+
+        self.assertEqual(chemin, [depart])
+        self.assertEqual(explores, 1)
+
+
 
 # ==========================================
 # Exécution des tests
