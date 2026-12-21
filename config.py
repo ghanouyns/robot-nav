@@ -11,17 +11,11 @@ MARGE = 20
 COULEUR_FOND = "#FFFFFF"
 COULEUR_LIGNES = "#888780"
 COULEUR_OBSTACLE = "#222222"
-COULEUR_ROBOT = "#FF8C00"
 COULEUR_ARRIVEE = "#20B2AA"
 COULEUR_CHEMIN = "#9370DB"
-COULEUR_EXPLOREES = "#90EE90"
 
 # ==================== Dessin ====================
 EPAISSEUR_CHEMIN = 3
-RAYON_ROBOT = 5
-
-# ==================== Animation ====================
-DELAI_ANIMATION_MS = 100
 
 # ==================== Positions par défaut ====================
 DEPART_DEFAUT = (0, 0)

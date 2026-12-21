@@ -4,8 +4,8 @@ import config
 
 from grid import Grille
 
-from search import bfs, bfs_limite_temps, astar_limite_temps
-from metrics import mesurer_recherche_limitee, comparer_algorithmes_limites
+from search import bfs_limite_temps, astar_limite_temps
+from metrics import mesurer_recherche_limitee
 
 import random
 
@@ -38,7 +38,6 @@ class Application:
         self.niveau3_prepare = False
         self.niveau3_actif = False
         self.niveau3_comparaison_active = False
-        self.index_robot = 0
 
         self.id_after = None
         self.temps = 0
@@ -156,10 +155,14 @@ class Application:
 
         self.label_resultat = tk.Label(
             self.panneau,
-            text="En attente..."
+            text="En attente...",
+            font=("Arial", 9),
+            wraplength=config.LARGEUR_PANNEAU - 20,
+            justify="left",
+            anchor="w"
         )
 
-        self.label_resultat.pack(pady=10)
+        self.label_resultat.pack(pady=10, fill=tk.X)
 
         self.label_temps = tk.Label(
             self.panneau,
@@ -281,7 +284,6 @@ class Application:
 
             # Le robot commence au départ
             self.robot = self.grille.depart
-            self.index_robot = 0
             self.tick = 0
 
             self.chemin = None
@@ -486,9 +488,11 @@ class Application:
         message = (
             f"BFS : {resultat_bfs['temps']:.6f} s | "
             f"{resultat_bfs['explores']} cases | "
+            f"Longueur : {resultat_bfs['longueur']} | "
             f"{resultat_bfs['statut']}\n"
             f"A* : {resultat_astar['temps']:.6f} s | "
             f"{resultat_astar['explores']} cases | "
+            f"Longueur : {resultat_astar['longueur']} | "
             f"{resultat_astar['statut']}\n"
             f"Comparaison en cours...\n"
             f"Cliquez sur Lancer pour démarrer A*."
@@ -657,7 +661,6 @@ class Application:
 
         self.robot_demarre = False
 
-        self.index_robot = 0
         self.tick = 0
 
         self.label_resultat.config(

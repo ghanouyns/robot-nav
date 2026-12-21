@@ -7,7 +7,7 @@ import time
 # Reconstruction du chemin
 # ==================================================
 
-def reconstruct(parent, depart, arrivee):
+def reconstruct(parent, arrivee):
     """
     Reconstruit le chemin entre le départ et l'arrivée
     en utilisant le dictionnaire parent.
@@ -70,7 +70,7 @@ def bfs(grille, depart, arrivee):
 
         # Vérifier si on a atteint l'arrivée
         if courant == arrivee:
-            chemin = reconstruct(parent, depart, arrivee)
+            chemin = reconstruct(parent, arrivee)
             return chemin, nb_explores
 
         # Parcourir les voisins de la case actuelle
@@ -134,7 +134,7 @@ def bfs_limite_temps(grille, depart, arrivee, limite_temps=1.0):
         # Arrivée trouvée
         if courant == arrivee:
 
-            chemin = reconstruct(parent, depart, arrivee)
+            chemin = reconstruct(parent, arrivee)
 
             temps_ecoule = time.perf_counter() - debut
 
@@ -200,7 +200,7 @@ def astar(grille, depart, arrivee):
         nb_explores += 1
 
         if courant == arrivee:
-            chemin = reconstruct(parent, depart, arrivee)
+            chemin = reconstruct(parent, arrivee)
             return chemin, nb_explores
 
         for voisin in grille.voisins(courant):
@@ -259,7 +259,7 @@ def astar_limite_temps(grille, depart, arrivee, limite_temps=1.0):
 
         # Arrivée trouvée
         if courant == arrivee:
-            chemin = reconstruct(parent, depart, arrivee)
+            chemin = reconstruct(parent, arrivee)
 
             temps_ecoule = time.perf_counter() - debut
 
