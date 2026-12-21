@@ -40,4 +40,4 @@ INTERVALLE_OBSTACLES_MS = 100     # temps entre deux déplacements d'obstacles
 PROBA_DEPLACEMENT = 0.3           # part des obstacles qui bougent à chaque fois
 
 #niveau 3
-LIMITE_TEMPS = 1.0
+LIMITE_TEMPS = 0.5

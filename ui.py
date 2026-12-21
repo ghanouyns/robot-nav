@@ -33,6 +33,7 @@ class Application:
         self.id_after = None
 
         self.temps = 0
+
         # ==============================
         # 2. Créer la fenêtre
         # ==============================
@@ -124,6 +125,7 @@ class Application:
             command=self.comparer
         )
         bouton_niveau3.pack(fill=tk.X, pady=5)
+
         # ==============================
         # 5. Affichage des mesures
         # ==============================
@@ -227,6 +229,7 @@ class Application:
 
         #niveau 3
         self.temps = 0
+
         # Mettre à jour les mesures
         self.mettre_a_jour_mesures()
 
@@ -239,11 +242,20 @@ class Application:
 
     def lancer(self):
 
+        # Vérifier si le robot est déjà arrivé
+        if self.robot == self.grille.arrivee:
+            self.label_resultat.config(
+                text="Robot arrivé ! Cliquez sur Réinitialiser pour recommencer."
+            )
+            return
+
+        # Niveau 2
         if self.niveau2_actif:
             self.robot_demarre = True
             self.label_resultat.config(text="Robot en route...")
             return
 
+        # Niveau 1 : recherche BFS
         resultat = mesurer_recherche_limitee(
             bfs_limite_temps,
             self.grille,
@@ -258,26 +270,16 @@ class Application:
         self.temps = resultat["temps"]
 
         if resultat["statut"] == "trouve":
-
-            self.label_resultat.config(
-                text="Chemin trouvé !"
-            )
+            self.label_resultat.config(text="Chemin trouvé !")
 
         elif resultat["statut"] == "temps_depasse":
-
-            self.label_resultat.config(
-                text="Limite de temps dépassée !"
-            )
+            self.label_resultat.config(text="Limite de temps dépassée !")
 
         else:
+            self.label_resultat.config(text="Aucun chemin trouvé !")
 
-            self.label_resultat.config(
-                text="Aucun chemin trouvé !"
-            )
-            
         self.mettre_a_jour_mesures()
         self.dessiner()
-
 
     def lancer_niveau2(self):
 
@@ -297,7 +299,7 @@ class Application:
     
     def comparer(self):
 
-    # Arrêter le niveau 2 s'il est actif
+        # Arrêter le niveau 2 s'il est actif
         if self.id_after is not None:
             self.fenetre.after_cancel(self.id_after)
             self.id_after = None
@@ -337,6 +339,7 @@ class Application:
 
         self.mettre_a_jour_mesures()
         self.dessiner()
+
     # ==========================================
     # Réinitialiser la grille
     # ==========================================
@@ -516,6 +519,7 @@ class Application:
         # Dessiner le robot (au départ s'il n'a pas bougé)
         position = self.robot if self.robot is not None else self.grille.depart
         self.dessiner_emoji(position, "🤖")
+
     # ==========================================
     # Générer des obstacles aléatoires
     # ==========================================
@@ -532,6 +536,7 @@ class Application:
         self.nb_explores = 0
         self.longueur_chemin = 0
         self.temps = 0
+
         # Réinitialiser le message
         self.label_resultat.config(
             text="Obstacles générés !"
@@ -549,30 +554,48 @@ class Application:
 
     def pas(self):
 
-        # Arrivé ?
+        # 1. Vérifier si le robot est arrivé
         if self.robot == self.grille.arrivee:
             self.label_resultat.config(text="Arrivé !")
-            self.robot = None
             self.niveau2_actif = False
             self.robot_demarre = False
+            self.mettre_a_jour_mesures()
             self.dessiner()
+            self.id_after = None
             return
 
-        # 1. Tous les N pas, les obstacles bougent
+        # 2. Déplacer les obstacles périodiquement
         self.tick += 1
-        if self.tick % (config.INTERVALLE_OBSTACLES_MS // config.DELAI_ANIMATION_MS) == 0:
+
+        intervalle = max(
+            1,
+            config.INTERVALLE_OBSTACLES_MS // config.DELAI_ANIMATION_MS
+        )
+
+        if self.tick % intervalle == 0:
+
             for obs in list(self.grille.obstacles):
+
                 if random.random() < config.PROBA_DEPLACEMENT:
-                    dl, dc = random.choice([(-1, 0), (1, 0), (0, -1), (0, 1)])
+
+                    dl, dc = random.choice([
+                        (-1, 0), (1, 0), (0, -1), (0, 1)
+                    ])
+
                     nouvelle = (obs[0] + dl, obs[1] + dc)
-                    if (self.grille.est_libre(nouvelle)
-                            and nouvelle not in (self.robot,
-                                                 self.grille.depart,
-                                                 self.grille.arrivee)):
+
+                    if (
+                        self.grille.est_libre(nouvelle)
+                        and nouvelle not in (
+                            self.robot,
+                            self.grille.depart,
+                            self.grille.arrivee
+                        )
+                    ):
                         self.grille.retirer_obstacle(obs)
                         self.grille.ajouter_obstacle(nouvelle)
 
-        # 2. Recalculer le chemin depuis la position du robot
+        # 3. Recalculer le chemin avec BFS
         resultat = mesurer_recherche_limitee(
             bfs_limite_temps,
             self.grille,
@@ -585,48 +608,75 @@ class Application:
         self.nb_explores += resultat["explores"]
         self.temps = resultat["temps"]
 
+        # 4. Gérer le dépassement du temps
         if resultat["statut"] == "temps_depasse":
+
             self.label_resultat.config(
-                text="Limite de temps dépassée !"
+                text="Limite de temps dépassée, nouvelle recherche..."
             )
-            self.robot_demarre = False
+
             self.mettre_a_jour_mesures()
             self.dessiner()
+
+            self.id_after = self.fenetre.after(
+                config.DELAI_ANIMATION_MS,
+                self.pas
+            )
             return
 
+        # 5. Gérer l'absence temporaire de chemin
         if self.chemin is None:
-            self.label_resultat.config(text="Aucun chemin trouvé !")
-            self.robot_demarre = False
-            self.mettre_a_jour_mesures()
-            self.dessiner()
-            return
 
-        self.mettre_a_jour_mesures()
-
-        # 3. Avancer d'une case seulement si Lancer a été cliqué
-        if self.chemin is None:
             self.longueur_chemin = 0
-            self.label_resultat.config(text="Bloqué, attente...")
+
+            self.label_resultat.config(
+                text="Bloqué temporairement, recherche..."
+            )
+
+            self.mettre_a_jour_mesures()
+            self.dessiner()
+
+            self.id_after = self.fenetre.after(
+                config.DELAI_ANIMATION_MS,
+                self.pas
+            )
+            return
+
+        # 6. Avancer le robot si le bouton Lancer a été cliqué
+        self.longueur_chemin = len(self.chemin) - 1
+
+        if self.robot_demarre:
+
+            if len(self.chemin) >= 2:
+                self.robot = self.chemin[1]
+
+            if self.robot == self.grille.arrivee:
+                self.label_resultat.config(text="Arrivé !")
+                self.robot_demarre = False
+                self.niveau2_actif = False
+                self.mettre_a_jour_mesures()
+                self.dessiner()
+                self.id_after = None
+                return
+
+            self.label_resultat.config(text="Robot en route...")
+
         else:
-            self.longueur_chemin = len(self.chemin) - 1
+            self.label_resultat.config(text="Clique sur Lancer")
 
-            if self.robot_demarre:
-                if len(self.chemin) < 2:
-                    self.robot_demarre = False
-                    self.label_resultat.config(text="Arrivée atteinte !")
-                else:
-                    self.robot = self.chemin[1]
-                    self.label_resultat.config(text="Robot en route...")
-            else:
-                self.label_resultat.config(text="Clique sur Lancer")
+        # 7. Actualiser l'affichage
         self.mettre_a_jour_mesures()
-        self.dessiner()      # et non dessiner_niveau2()
+        self.dessiner()
 
-        self.id_after = self.fenetre.after(config.DELAI_ANIMATION_MS, self.pas)
+        # 8. Programmer le prochain cycle
+        self.id_after = self.fenetre.after(
+            config.DELAI_ANIMATION_MS,
+            self.pas
+        )
+
     # ==========================================
     # Lancer l'interface
     # ==========================================
 
     def lancer_interface(self):
-
         self.fenetre.mainloop()
