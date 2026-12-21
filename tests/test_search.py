@@ -5,13 +5,8 @@ from grid import Grille
 from search import bfs, bfs_limite_temps, astar
 class TestBFS(unittest.TestCase):
 
-    # ==========================================
-    # Test 1 : Vérifier qu'un chemin existe
-    # ==========================================
-
     def test_chemin_existe(self):
 
-        
         grille = Grille(5, 5)
 
         depart = (0, 0)
@@ -25,11 +20,6 @@ class TestBFS(unittest.TestCase):
         self.assertEqual(chemin[-1], arrivee)
 
         self.assertGreater(explores, 0)
-
-    # ==========================================
-    # Test 2 : Vérifier le chemin le plus court
-    # ==========================================
-
     def test_chemin_plus_court(self):
 
         grille = Grille(3, 3)
@@ -39,13 +29,7 @@ class TestBFS(unittest.TestCase):
 
         chemin, explores = bfs(grille, depart, arrivee)
 
-        # 4 déplacements sont nécessaires
         self.assertEqual(len(chemin) - 1, 4)
-
-    # ==========================================
-    # Test 3 : Vérifier les obstacles
-    # ==========================================
-
     def test_avec_obstacles(self):
 
         grille = Grille(5, 5)
@@ -61,19 +45,12 @@ class TestBFS(unittest.TestCase):
 
         self.assertIsNotNone(chemin)
 
-        # Vérifier que le chemin ne traverse aucun obstacle
         for case in chemin:
             self.assertNotIn(case, grille.obstacles)
-
-    # ==========================================
-    # Test 4 : Aucun chemin possible
-    # ==========================================
-
     def test_aucun_chemin(self):
 
         grille = Grille(3, 3)
 
-        # Bloquer toute une colonne
         grille.ajouter_obstacle((0, 1))
         grille.ajouter_obstacle((1, 1))
         grille.ajouter_obstacle((2, 1))
@@ -84,11 +61,6 @@ class TestBFS(unittest.TestCase):
         chemin, explores = bfs(grille, depart, arrivee)
 
         self.assertIsNone(chemin)
-
-    # ==========================================
-    # Test 5 : Départ bloqué
-    # ==========================================
-
     def test_depart_bloque(self):
 
         grille = Grille(5, 5)
@@ -102,11 +74,6 @@ class TestBFS(unittest.TestCase):
 
         self.assertIsNone(chemin)
         self.assertEqual(explores, 0)
-
-    # ==========================================
-    # Test 6 : Arrivée bloquée
-    # ==========================================
-
     def test_arrivee_bloquee(self):
 
         grille = Grille(5, 5)
@@ -120,11 +87,6 @@ class TestBFS(unittest.TestCase):
 
         self.assertIsNone(chemin)
         self.assertEqual(explores, 0)
-
-    # ==========================================
-    # Test 7 : Départ = Arrivée
-    # ==========================================
-
     def test_depart_egal_arrivee(self):
 
         grille = Grille(5, 5)
@@ -136,11 +98,6 @@ class TestBFS(unittest.TestCase):
 
         self.assertEqual(chemin, [depart])
         self.assertEqual(explores, 1)
-
-    # ==========================================
-    # Test 8 : Vérifier les déplacements
-    # ==========================================
-
     def test_deplacements_valides(self):
 
         grille = Grille(5, 5)
@@ -158,10 +115,6 @@ class TestBFS(unittest.TestCase):
             distance = abs(ligne1 - ligne2) + abs(colonne1 - colonne2)
 
             self.assertEqual(distance, 1)
-    
-    # ==========================================
-    # Test 9 : Génération des obstacles
-    # ==========================================
 
     def test_generation_obstacles(self):
 
@@ -170,10 +123,6 @@ class TestBFS(unittest.TestCase):
         grille.generer_obstacles_aleatoires()
 
         self.assertGreater(len(grille.obstacles), 0)
-
-    # ==========================================
-    # Test 10 : Départ et arrivée libres
-    # ==========================================
 
     def test_depart_arrivee_libres_apres_generation(self):
 
@@ -184,10 +133,6 @@ class TestBFS(unittest.TestCase):
         self.assertNotIn(grille.depart, grille.obstacles)
         self.assertNotIn(grille.arrivee, grille.obstacles)
 
-    # ==========================================
-    # Test 11 : Obstacles dans les limites
-    # ==========================================
-
     def test_obstacles_dans_grille(self):
 
         grille = Grille(20, 20)
@@ -196,8 +141,7 @@ class TestBFS(unittest.TestCase):
 
         for case in grille.obstacles:
             self.assertTrue(grille.dans_grille(case))
-    
-    #niveau 3
+            
     def test_bfs_limite_temps(self):
 
         grille = Grille(10, 10)
@@ -220,15 +164,8 @@ class TestBFS(unittest.TestCase):
 
         self.assertLess(temps, 5)
 
-
-
-# ==========================================
-# Tests de l'algorithme A*
-# ==========================================
-
 class TestAStar(unittest.TestCase):
 
-    # Test 1 : Vérifier qu'un chemin existe
     def test_chemin_existe(self):
 
         grille = Grille(5, 5)
@@ -243,7 +180,6 @@ class TestAStar(unittest.TestCase):
         self.assertEqual(chemin[-1], arrivee)
         self.assertGreater(explores, 0)
 
-    # Test 2 : Vérifier le chemin le plus court
     def test_chemin_plus_court(self):
 
         grille = Grille(3, 3)
@@ -256,7 +192,6 @@ class TestAStar(unittest.TestCase):
         self.assertIsNotNone(chemin)
         self.assertEqual(len(chemin) - 1, 4)
 
-    # Test 3 : Vérifier les obstacles
     def test_avec_obstacles(self):
 
         grille = Grille(5, 5)
@@ -275,7 +210,6 @@ class TestAStar(unittest.TestCase):
         for case in chemin:
             self.assertNotIn(case, grille.obstacles)
 
-    # Test 4 : Aucun chemin possible
     def test_aucun_chemin(self):
 
         grille = Grille(3, 3)
@@ -291,7 +225,6 @@ class TestAStar(unittest.TestCase):
 
         self.assertIsNone(chemin)
 
-    # Test 5 : Départ égal à l'arrivée
     def test_depart_egal_arrivee(self):
 
         grille = Grille(5, 5)
@@ -303,12 +236,6 @@ class TestAStar(unittest.TestCase):
 
         self.assertEqual(chemin, [depart])
         self.assertEqual(explores, 1)
-
-
-
-# ==========================================
-# Exécution des tests
-# ==========================================
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

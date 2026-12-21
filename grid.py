@@ -29,10 +29,8 @@ class Grille:
     def retirer_obstacle(self, case):
         self.obstacles.discard(case)
 
-    # Générer des obstacles aléatoires
     def generer_obstacles_aleatoires(self):
 
-        # Supprimer les anciens obstacles
         self.obstacles.clear()
 
         for ligne in range(self.lignes):
@@ -40,7 +38,6 @@ class Grille:
 
                 case = (ligne, colonne)
 
-                # Ne jamais bloquer le départ et l'arrivée
                 if case != self.depart and case != self.arrivee:
 
                     if random.random() < config.PROBA_OBSTACLE_ALEATOIRE:
