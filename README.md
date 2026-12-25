@@ -1,232 +1,168 @@
-\# Robot navigateur — Navigation dans une grille
+# Robot navigateur
 
+## 1. Présentation du projet
 
+**Robot navigateur** est un projet développé en Python dont l'objectif est de simuler la navigation d'un robot dans une grille de dimensions 60 × 60. Le robot doit trouver un chemin entre une position de départ et une position d'arrivée tout en évitant les obstacles présents dans son environnement.
 
-\## Présentation du projet
+Le projet permet d'étudier et de comparer plusieurs algorithmes de recherche de chemin, notamment BFS et A*, ainsi que leurs versions limitées dans le temps.
 
+## 2. Objectifs
 
+Les principaux objectifs du projet sont :
 
-Ce projet consiste à développer une simulation d'un robot capable de naviguer dans une grille de 60 × 60 cases afin d'atteindre une destination en évitant les obstacles.
+- Implémenter des algorithmes de recherche de chemin.
+- Permettre au robot de se déplacer dans une grille contenant des obstacles.
+- Comparer les performances des algorithmes BFS et A*.
+- Étudier l'influence des obstacles sur la navigation.
+- Mesurer le temps d'exécution et les performances des algorithmes.
+- Proposer une interface graphique simple pour visualiser la navigation du robot.
 
+## 3. Fonctionnalités principales
 
+Le programme propose les fonctionnalités suivantes :
 
-Le projet est développé en \*\*Python\*\* avec une interface graphique \*\*Tkinter\*\*.
+- Création d'une grille de navigation de 60 × 60 cases.
+- Définition d'une position initiale et d'une position finale.
+- Gestion des obstacles dans l'environnement.
+- Recherche d'un chemin avec l'algorithme BFS.
+- Recherche d'un chemin avec l'algorithme A*.
+- Exécution de versions limitées dans le temps des algorithmes.
+- Visualisation du déplacement du robot à travers une interface graphique.
+- Évaluation et comparaison des performances des algorithmes.
 
+## 4. Algorithmes utilisés
 
+### 4.1. BFS (Breadth-First Search)
 
-\## Objectifs
+BFS est un algorithme de recherche en largeur. Il explore les cases voisines progressivement, niveau par niveau, jusqu'à atteindre la destination.
 
+Dans une grille où les déplacements ont tous le même coût, BFS permet de trouver un chemin optimal, c'est-à-dire un chemin contenant le nombre minimal de déplacements.
 
+### 4.2. A* (A-Star)
 
-\- Simuler le déplacement d'un robot dans une grille.
+A* est un algorithme de recherche informée qui utilise une fonction d'évaluation composée de deux éléments :
 
-\- Trouver un chemin entre une position de départ et une destination.
+- Le coût réel du chemin parcouru.
+- Une estimation de la distance restante jusqu'à la destination.
 
-\- Éviter les obstacles fixes et mobiles.
+Dans ce projet, l'heuristique utilisée est la distance de Manhattan.
 
-\- Comparer les performances de plusieurs algorithmes de recherche.
+A* permet généralement d'explorer moins de cases que BFS grâce à son orientation vers la destination.
 
-\- Mesurer le temps d'exécution et le nombre de cases explorées.
+### 4.3. Versions limitées dans le temps
 
+Le projet comprend également des versions de BFS et A* qui disposent d'une limite de temps d'exécution.
 
+Cette fonctionnalité permet d'observer le comportement des algorithmes lorsque le temps disponible pour la recherche est limité.
 
-\## Fonctionnalités
+## 5. Environnement technique
 
+Le projet utilise les technologies suivantes :
 
+| Technologie | Utilisation |
+|---|---|
+| Python | Langage de programmation |
+| Tkinter | Création de l'interface graphique |
+| PyInstaller | Génération du fichier exécutable |
+| Git | Gestion des versions |
+| GitHub | Hébergement du projet |
 
-\- Grille de navigation de 60 × 60.
-
-\- Départ par défaut : `(0, 0)`.
-
-\- Arrivée par défaut : `(59, 59)`.
-
-\- Génération et déplacement des obstacles.
-
-\- Animation du déplacement du robot.
-
-\- Recherche de chemin avec BFS et A\*.
-
-\- Versions limitées dans le temps des algorithmes.
-
-\- Mesure et comparaison des performances.
-
-
-
-\## Algorithmes utilisés
-
-
-
-\### 1. BFS (Breadth-First Search)
-
-
-
-Parcours en largeur permettant de trouver un chemin optimal dans une grille non pondérée.
-
-
-
-\### 2. A\* (A-Star)
-
-
-
-Algorithme de recherche utilisant une heuristique de Manhattan pour guider la recherche vers la destination.
-
-
-
-\### 3. Comparaison des performances
-
-
-
-Les algorithmes sont comparés selon :
-
-\- Le temps d'exécution.
-
-\- Le nombre de cases explorées.
-
-\- La longueur du chemin trouvé.
-
-
-
-Une limite de temps de 0,5 seconde est utilisée pour les versions limitées.
-
-
-
-\## Organisation du projet
-
-
+## 6. Structure du projet
 
 ```text
-
 robot-nav/
-
 │
-
 ├── main.py
-
-├── config.py
-
 ├── grid.py
-
 ├── search.py
-
 ├── ui.py
-
+├── config.py
 ├── metrics.py
-
+│
 ├── tests/
-
-│   └── test\_search.py
-
+│   └── test_search.py
 │
-
 ├── dist/
-
 │   └── Robot navigateur.exe
-
 │
-
 ├── Robot navigateur.spec
-
-└── README.md
-
+├── README.md
+└── .gitignore
 ```
 
+### Description des fichiers
 
+- `main.py` : point d'entrée principal du programme.
+- `grid.py` : gestion de la grille de navigation.
+- `search.py` : implémentation des algorithmes de recherche.
+- `ui.py` : gestion de l'interface graphique.
+- `config.py` : configuration générale du projet.
+- `metrics.py` : gestion des mesures et des performances.
+- `tests/test_search.py` : tests unitaires des algorithmes.
+- `dist/` : contient le programme exécutable.
+- `Robot navigateur.spec` : configuration de PyInstaller.
 
-\## Installation et exécution
+## 7. Installation et exécution
 
+### Prérequis
 
+Avant de lancer le projet, il faut disposer de Python installé sur son ordinateur.
 
-\### Prérequis
+### Lancer le programme
 
-
-
-\- Python installé.
-
-\- Tkinter disponible avec Python.
-
-
-
-\### Lancer le projet
-
-
+1. Cloner le dépôt GitHub :
 
 ```bash
+git clone https://github.com/ghanouyns/robot-nav.git
+```
 
+2. Accéder au dossier du projet :
+
+```bash
+cd robot-nav
+```
+
+3. Exécuter le programme :
+
+```bash
 python main.py
-
 ```
 
+## 8. Exécution des tests
 
-
-\### Exécuter les tests
-
-
+Pour vérifier le fonctionnement des algorithmes, exécuter la commande suivante depuis le dossier principal :
 
 ```bash
-
 python -m unittest discover -s tests
-
 ```
 
+Le projet contient 17 tests unitaires permettant de vérifier différents comportements des algorithmes de recherche.
 
+## 9. Version exécutable
 
-\## Exécutable Windows
+Une version exécutable du programme est disponible dans le dossier `dist`.
 
-
-
-Une version exécutable du projet est disponible dans :
-
-
+Fichier :
 
 ```text
-
 dist/Robot navigateur.exe
-
 ```
 
+Cette version permet de lancer l'application sans exécuter directement le code Python.
 
+## 10. Conclusion
 
-Il est possible de lancer cette version directement sous Windows sans exécuter manuellement le code Python.
+Ce projet nous a permis de mettre en pratique les notions de recherche de chemin et d'algorithmique à travers la navigation d'un robot dans une grille.
 
+L'implémentation de BFS et A* permet de comprendre les différences entre la recherche non informée et la recherche informée. La comparaison de leurs performances permet également de mieux comprendre leur comportement dans un environnement contenant des obstacles.
 
+Enfin, la réalisation de l'interface graphique facilite la visualisation des résultats et rend le fonctionnement du système plus compréhensible.
 
-\## Tests
+## 11. Dépôt GitHub
 
+Le code source du projet est disponible sur GitHub :
 
+[https://github.com/ghanouyns/robot-nav](https://github.com/ghanouyns/robot-nav)
 
-Le projet comporte \*\*17 tests unitaires\*\* permettant de vérifier le fonctionnement des algorithmes de recherche et les différents cas de navigation.
-
-
-
-\## Technologies utilisées
-
-
-
-\- Python
-
-\- Tkinter
-
-\- Git
-
-\- GitHub
-
-\- PyInstaller
-
-
-
-\## Auteur
-
-
-
-Projet universitaire — Navigation d'un robot avec des algorithmes de recherche.
-
-
-
-\---
-
-
-
-\*\*Version finale du projet :\*\* `final-final`  
-
-\*\*Branche principale :\*\* `main`
-
+**Branche principale :** `main`  
+**Autre branche :** `final-final`
