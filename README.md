@@ -161,4 +161,9 @@ Le code source du projet est disponible sur GitHub :
 
 https://github.com/ghanouyns/robot-nav
 
-**Branche principale :** `main`
+
+
+Google Drive (fichier exécutable) :
+
+[https://drive.google.com/file/d/1Ivkap5N2ohvyFCZGjI6hpxSij7HfM6Oy/view]
+
