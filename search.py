@@ -51,7 +51,7 @@ def bfs(grille, depart, arrivee):
 
     return None, nb_explores
 
-def bfs_limite_temps(grille, depart, arrivee, limite_temps=1.0):
+def bfs_limite_temps(grille, depart, arrivee, limite_temps=0.06):
 
     debut = time.perf_counter()
 
@@ -158,7 +158,7 @@ def astar(grille, depart, arrivee):
 
     return None, nb_explores
 
-def astar_limite_temps(grille, depart, arrivee, limite_temps=1.0):
+def astar_limite_temps(grille, depart, arrivee, limite_temps=0.06):
 
     debut = time.perf_counter()
 
