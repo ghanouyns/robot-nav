@@ -14,7 +14,7 @@ Les principaux objectifs du projet sont :
 - Permettre au robot de se déplacer dans une grille contenant des obstacles.
 - Comparer les performances des algorithmes BFS et A*.
 - Étudier l'influence des obstacles sur la navigation.
-- Mesurer le temps d'exécution et les performances des algorithmes.
+- Mesurer le temps d'exécution et la mémoire utilisée par les algorithmes.
 - Proposer une interface graphique simple pour visualiser la navigation du robot.
 
 ## 3. Fonctionnalités principales
@@ -57,8 +57,6 @@ Cette fonctionnalité permet d'observer le comportement des algorithmes lorsque 
 
 ## 5. Environnement technique
 
-Le projet utilise les technologies suivantes :
-
 | Technologie | Utilisation |
 |---|---|
 | Python | Langage de programmation |
@@ -85,7 +83,6 @@ robot-nav/
 ├── dist/
 │   └── Robot navigateur.exe
 │
-├── Robot navigateur.spec
 ├── README.md
 └── .gitignore
 ```
@@ -97,10 +94,10 @@ robot-nav/
 - `search.py` : implémentation des algorithmes de recherche.
 - `ui.py` : gestion de l'interface graphique.
 - `config.py` : configuration générale du projet.
-- `metrics.py` : gestion des mesures et des performances.
+- `metrics.py` : mesure des performances et de la mémoire utilisée.
 - `tests/test_search.py` : tests unitaires des algorithmes.
 - `dist/` : contient le programme exécutable.
-- `Robot navigateur.spec` : configuration de PyInstaller.
+- `.gitignore` : définit les fichiers et dossiers ignorés par Git.
 
 ## 7. Installation et exécution
 
@@ -148,7 +145,7 @@ Fichier :
 dist/Robot navigateur.exe
 ```
 
-Cette version permet de lancer l'application sans exécuter directement le code Python.
+Cette version a été générée avec PyInstaller et permet de lancer l'application sans exécuter directement le code Python.
 
 ## 10. Conclusion
 
@@ -162,7 +159,6 @@ Enfin, la réalisation de l'interface graphique facilite la visualisation des r�
 
 Le code source du projet est disponible sur GitHub :
 
-[https://github.com/ghanouyns/robot-nav](https://github.com/ghanouyns/robot-nav)
+https://github.com/ghanouyns/robot-nav
 
-**Branche principale :** `main`  
-**Autre branche :** `final-final`
+**Branche principale :** `main`
